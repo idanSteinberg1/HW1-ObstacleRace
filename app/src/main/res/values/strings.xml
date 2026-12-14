@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Obstacle Race</string>
+    <string name="crash">💥 Crash! You lost a life</string>
+    <string name="game_over">😭 Game Over! Starting again with 3 lives</string>
+    <string name="move_left">Move left</string>
+    <string name="move_right">Move right</string>
+</resources>
