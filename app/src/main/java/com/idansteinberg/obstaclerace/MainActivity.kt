@@ -153,15 +153,20 @@ class MainActivity : AppCompatActivity() {
         }
 
     private fun moveCar(left: Boolean) {
-        if (left)
-            gameManager.moveLeft()
-        else
-            gameManager.moveRight()
-        refreshUI()
+        val result =
+            if (left)
+                gameManager.moveLeft()
+            else
+                gameManager.moveRight()
+        handleResult(result)
     }
 
     private fun gameTick() {
-        when (gameManager.tick()) {
+        handleResult(gameManager.tick())
+    }
+
+    private fun handleResult(result: GameManager.TickResult) {
+        when (result) {
             GameManager.TickResult.CRASH -> {
                 Log.d(Constants.Logging.GAME_STATUS, "Crash! lives left: ${gameManager.lives}")
                 crashSignal(getString(R.string.crash))
@@ -193,12 +198,21 @@ class MainActivity : AppCompatActivity() {
                         View.INVISIBLE
             }
         }
-        // car:
-        main_IMG_cars.forEachIndexed { lane, car ->
-            car.visibility = if (lane == gameManager.carLane)
-                View.VISIBLE
-            else
-                View.INVISIBLE
+        // car row - the car, a crash, or a rock passing next to the car:
+        main_IMG_cars.forEachIndexed { lane, cell ->
+            when {
+                lane == gameManager.carLane -> {
+                    cell.setImageResource(if (gameManager.isCrashing) R.drawable.ic_boom else R.drawable.ic_car)
+                    cell.visibility = View.VISIBLE
+                }
+
+                gameManager.isObstacle(Constants.GameLogic.ROWS, lane) -> {
+                    cell.setImageResource(R.drawable.ic_rock)
+                    cell.visibility = View.VISIBLE
+                }
+
+                else -> cell.visibility = View.INVISIBLE
+            }
         }
         // hearts:
         main_IMG_hearts.forEachIndexed { index, heart ->
