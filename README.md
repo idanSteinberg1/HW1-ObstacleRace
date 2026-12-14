@@ -20,6 +20,4 @@ Android obstacle race game written in Kotlin.
 - Game state is kept on rotation / process recreation with `onSaveInstanceState`.
 
 ## Demo video
-▶️ [Watch the demo video (Google Drive)](https://drive.google.com/file/d/1kjQX7T7ZtaGAqNndkvYWK_vvS2p1CtbJ/view?usp=sharing)
-
-A copy of the video is also in [`demo/HW1-demo.mp4`](demo/HW1-demo.mp4).
+The demo video is attached to the submission.
